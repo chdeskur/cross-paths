@@ -1,0 +1,62 @@
+:root {
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-bg: #f5f4f1;
+  --color-bg-elevated: #ffffff;
+  --color-text: #111111;
+  --color-text-secondary: #3d3d3d;
+  --color-text-tertiary: #666666;
+  --color-border: #d1cfc9;
+  --color-border-light: #e5e3de;
+
+  --color-accent: #1a1a1a;
+  --color-accent-hover: #333333;
+
+  --color-person-a: #1e4d8c;
+  --color-person-a-light: #e1ebf7;
+  --color-person-b: #a33608;
+  --color-person-b-light: #fce9dc;
+
+  --color-success: #1a5c3f;
+  --color-success-light: #dff0e6;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --transition: 0.2s ease;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: white;
+}

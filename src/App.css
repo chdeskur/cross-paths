@@ -1,0 +1,495 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================
+   Header
+   ============================================ */
+.app-header {
+  background-color: var(--color-bg-elevated);
+  border-bottom: 1px solid var(--color-border);
+  padding: 1.25rem 2rem;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.app-title {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+
+.app-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-text-tertiary);
+  font-weight: 400;
+}
+
+/* ============================================
+   Main Layout
+   ============================================ */
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .app-main {
+    flex-direction: row;
+  }
+}
+
+/* ============================================
+   Sidebar
+   ============================================ */
+.sidebar {
+  background: var(--color-bg-elevated);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-height: 50vh;
+  overflow-y: auto;
+  border-right: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .sidebar {
+    width: 400px;
+    max-height: none;
+    height: calc(100vh - 73px);
+  }
+}
+
+.sidebar__inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ============================================
+   Location Input
+   ============================================ */
+.location-input {
+  position: relative;
+}
+
+.location-input__label {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 0.6rem;
+  color: var(--color-text);
+}
+
+.location-input__wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.location-input__field {
+  width: 100%;
+  padding: 0.875rem 2.5rem 0.875rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.location-input__field::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.location-input__field:hover {
+  border-color: var(--color-text-tertiary);
+}
+
+.location-input__field:focus {
+  outline: none;
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.location-input__spinner,
+.location-input__check {
+  position: absolute;
+  right: 1rem;
+  font-size: 0.9rem;
+}
+
+.location-input__check {
+  color: var(--color-success);
+}
+
+.location-input__suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  list-style: none;
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 1000;
+  padding: 0.5rem 0;
+}
+
+.location-input__suggestion {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.location-input__suggestion:hover {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* ============================================
+   Travel Mode Selector
+   ============================================ */
+.travel-mode-selector {
+  padding-top: 0.5rem;
+}
+
+.travel-mode-selector__label {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 0.6rem;
+  color: var(--color-text);
+}
+
+.travel-mode-selector__buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.travel-mode-selector__button {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  transition: all var(--transition);
+}
+
+.travel-mode-selector__button:hover {
+  border-color: var(--color-text-tertiary);
+  color: var(--color-text);
+}
+
+.travel-mode-selector__button--active {
+  border-color: var(--color-text);
+  background-color: var(--color-bg-elevated);
+  color: var(--color-text);
+}
+
+/* ============================================
+   Find Button
+   ============================================ */
+.find-button {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  margin-top: 0.5rem;
+  background: var(--color-accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color var(--transition), transform 0.1s ease;
+}
+
+.find-button:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+
+.find-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.find-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   Error Message
+   ============================================ */
+.error-message {
+  background-color: var(--color-person-b-light);
+  color: var(--color-person-b);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  border-left: 3px solid var(--color-person-b);
+}
+
+/* ============================================
+   Midpoint Info
+   ============================================ */
+.midpoint-info {
+  background-color: var(--color-success-light);
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--color-success);
+}
+
+.midpoint-info h3 {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--color-success);
+  margin-bottom: 0.75rem;
+}
+
+.midpoint-info p {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* ============================================
+   Time Badges
+   ============================================ */
+.time-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.time-badge--a {
+  background-color: var(--color-person-a-light);
+  color: var(--color-person-a);
+}
+
+.time-badge--b {
+  background-color: var(--color-person-b-light);
+  color: var(--color-person-b);
+}
+
+/* ============================================
+   Places List
+   ============================================ */
+.places-list {
+  flex: 1;
+  overflow-y: auto;
+  padding-top: 0.5rem;
+}
+
+.places-list__title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.places-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ============================================
+   Place Card
+   ============================================ */
+.place-card {
+  padding: 1rem 1.25rem;
+  background: var(--color-bg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.place-card:hover {
+  background: var(--color-border-light);
+}
+
+.place-card--selected {
+  border-color: var(--color-text);
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-sm);
+}
+
+.place-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.5rem;
+}
+
+.place-card__icon {
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+.place-card__name {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.place-card__details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.place-card__type {
+  font-size: 0.8rem;
+  color: var(--color-text-tertiary);
+  text-transform: lowercase;
+  letter-spacing: 0.03em;
+}
+
+.place-card__times {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.place-card__time {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.place-card__time--a {
+  background-color: var(--color-person-a-light);
+  color: var(--color-person-a);
+}
+
+.place-card__time--b {
+  background-color: var(--color-person-b-light);
+  color: var(--color-person-b);
+}
+
+/* ============================================
+   Map
+   ============================================ */
+.map-wrapper {
+  flex: 1;
+  min-height: 50vh;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .map-wrapper {
+    height: calc(100vh - 73px);
+  }
+}
+
+.map-container {
+  width: 100%;
+  height: 100%;
+  min-height: 50vh;
+}
+
+@media (min-width: 768px) {
+  .map-container {
+    min-height: calc(100vh - 73px);
+  }
+}
+
+/* ============================================
+   Custom Markers
+   ============================================ */
+.custom-marker,
+.emoji-marker {
+  background: transparent;
+  border: none;
+}
+
+/* ============================================
+   Leaflet Popup Overrides
+   ============================================ */
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.leaflet-popup-content {
+  margin: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.leaflet-popup-content strong {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--color-text);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.leaflet-popup-tip {
+  box-shadow: var(--shadow-md);
+}
+
+/* ============================================
+   Scrollbar Styling
+   ============================================ */
+.sidebar::-webkit-scrollbar,
+.places-list::-webkit-scrollbar,
+.location-input__suggestions::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track,
+.places-list::-webkit-scrollbar-track,
+.location-input__suggestions::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb,
+.places-list::-webkit-scrollbar-thumb,
+.location-input__suggestions::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover,
+.places-list::-webkit-scrollbar-thumb:hover,
+.location-input__suggestions::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-text-tertiary);
+}
